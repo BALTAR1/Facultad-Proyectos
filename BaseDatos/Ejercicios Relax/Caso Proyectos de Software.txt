@@ -1,0 +1,69 @@
+1. Equipo (cuil y nombre) de trabajo del proyecto ‘P22-05’ (debe incluirse el líder).  
+Miembros = π cuil (σ codp = 'P22-05' (trabaja))
+Lider = π lider (σ codp = 'P22-05' (proyectos))
+TodosLosCuils = Miembros ∪ Lider
+π cuil, nom (empleados ⋈ TodosLosCuils)
+2. Personas (todos sus datos) que han trabajado como analistas o bien diseñadores en el año 2023, independientemente sea en el mismo proyecto o no. 
+FiltroTareas = σ ((rol = 'analista' ∨ rol = 'diseñador') ∧ fDesde >= DATE('2023-01-01') ∧ fDesde <= DATE('2023-12-31')) (trabaja)
+SoloCuils = π cuil (FiltroTareas)
+empleados ⋈ SoloCuils
+O EN UNA LINEA 
+empleados ⋈ (π cuil (σ ((rol = 'analista' ∨ rol = 'diseñador') ∧ fDesde >= DATE('2023-01-01') ∧ fDesde <= DATE('2023-12-31')) (trabaja)))
+3. Personas (todos sus datos) que siempre han participado como líderes de proyectos. 
+UniversoLideres = π lider (proyectos)
+OperariosComunes = π cuil (trabaja)
+SoloLideresPuros = UniversoLideres - OperariosComunes
+empleados ⋈ SoloLideresPuros
+4. Empleados (cuil) junto a la cantidad de proyectos en los que ha participado (sin importar su rol).
+CantPro = γ cuil ; count(*) → Cant (trabaja)
+π cuil, Cant (CantPro)
+5. Personas (cuil) que han participado en todos los proyectos desarrollados para ‘Schillers’ (cliente).
+ProyectoSchillers = π codp (σ cliente = 'Schillers' (proyectos))
+CuilProyecto = π cuil, codp (trabaja)
+Resultado = CuilProyecto ÷ ProyectoSchillers
+Resultado 
+6. Personas (cuil) que han participado con roles diferentes en el mismo proyecto (no considerar los líderes). 
+Conteos = γ cuil, codp ; count(*) -> Cant (trabaja)
+Filtrados = σ Cant > 1 (Conteos)
+π cuil (Filtrados)
+
+γ cuil, codp ; count(*) -> Cant (trabaja)
+Agrupa por cuil y codp y cuenta cuántas veces aparece cada combinación.
+σ Cant > 1 (Conteos)
+Se queda solo con los registros donde el conteo es mayor que 1.
+π cuil (Filtrados)
+Muestra únicamente los cuil.
+
+
+
+
+
+group:ProyectosSoftware
+proyectos = {codp:string,nomp:string,cliente:string,fInicio:date,lider:string
+'P22-05','Sistema Ventas','ABC Corp',2022-05-15,'20111111111'
+'P22-10','App Móvil','XYZ Inc',2022-10-20,'20222222222'
+'P23-03','Plataforma Web','Schillers',2023-03-10,'20333333333'
+'P23-07','Sistema Gestión','Schillers',2023-07-05,'20111111111'}
+
+empleados = {cuil:string,nom:string,tel:string
+'20111111111','Juan Pérez','123456'
+'20222222222','María López','234567'
+'20333333333','Carlos Gómez','345678'
+'20444444444','Ana Rodríguez','456789'
+'20555555555','Roberto Torres','567890'
+'20666666666','Laura Martínez','678901'}
+
+trabaja = {cuil:string,codp:string,rol:string,fDesde:date,fHasta:date,cantHoras:number
+'20444444444','P22-05','analista',2022-05-20,2022-08-15,120
+'20555555555','P22-05','programador',2022-06-10,2022-12-20,200
+'20222222222','P22-05','tester',2022-07-05,2022-12-30,150
+'20333333333','P22-10','diseñador',2022-11-10,2023-02-15,180
+'20444444444','P22-10','programador',2022-11-15,2023-03-20,220
+'20555555555','P23-03','analista',2023-03-15,2023-06-10,140
+'20444444444','P23-03','diseñador',2023-04-05,2023-07-20,160
+'20666666666','P23-03','programador',2023-04-10,2023-08-15,190
+'20444444444','P23-07','programador',2023-07-10,2023-10-25,170
+'20555555555','P23-07','diseñador',2023-07-15,2023-11-10,150
+'20666666666','P23-07','analista',2023-08-05,2023-12-20,130
+'20444444444','P22-05','diseñador',2022-09-10,2022-12-15,110}
+

@@ -1,0 +1,27 @@
+body {
+    margin: none;
+}
+
+header {
+    background-color: rgb(4, 61, 63);
+    height: auto;
+    /* padding: 50px; */
+}
+
+nav {
+    background-color: rgb(132, 43, 235);
+    height: 200px;
+}
+
+section {
+    height: auto;
+}
+
+.element {
+    height: 200px;
+}
+
+footer {
+    height: 300px;
+    background-color: cornflowerblue;
+}

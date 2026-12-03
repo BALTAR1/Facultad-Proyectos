@@ -1,0 +1,25 @@
+Cola (secuencial o encadenada)
+Cola Secuencial (Arreglo): Imagina que estás en una sala de espera de un consultorio médico donde hay un número limitado de sillas (digamos 10). Las personas se sientan en las sillas a medida que llegan, y cuando el doctor llama a un paciente, el primero que llegó es el primero en ser atendido. Una vez que alguien se va, ese lugar queda vacío, pero las personas no pueden moverse para ocuparlo automáticamente. Esto es una cola secuencial, donde hay un número fijo de personas y las posiciones son predefinidas.
+
+Cola Encadenada (Dinámica): Piensa en una fila para subir a un autobús en una parada. No hay límite en cuántas personas pueden hacer fila, y la fila puede crecer o reducirse dinámicamente. La primera persona en llegar es la primera en subir al autobús (FIFO), y las personas se agregan al final de la fila y salen por el principio. Como el tamaño de la fila puede variar y no está limitado, este es un ejemplo de cola encadenada.
+
+2. Pila (secuencial o encadenada)
+Pila Secuencial (Arreglo): Imagina una pila de platos en una cocina. Solo puedes tomar o agregar platos desde la parte superior. Si los platos están apilados hasta un límite (supongamos que el estante solo puede contener 10 platos), este es un caso de una pila secuencial, porque tienes un número fijo de platos que pueden ser apilados.
+
+Pila Encadenada (Dinámica): Piensa en una situación en la que estás apilando documentos o papeles en tu escritorio. El escritorio no tiene un límite claro, por lo que puedes seguir apilando documentos indefinidamente. Cada nuevo documento se coloca en la parte superior de la pila, y cuando necesitas uno, tomas el que está arriba. Este es un caso de una pila encadenada, ya que el tamaño puede crecer dinámicamente sin restricciones claras.
+
+3. Lista (secuencial o encadenada)
+Lista Secuencial (Arreglo): Imagina un calendario o agenda de eventos donde apuntas los días del mes. Cada día tiene un espacio asignado y si se te acaba el espacio, no puedes agregar más eventos a ese día. Este es un ejemplo de una lista secuencial, ya que tienes un número fijo de elementos (los días del mes) y las posiciones no cambian.
+
+Lista Encadenada (Dinámica): Piensa en una lista de tareas diarias que vas escribiendo en una hoja de papel, donde a lo largo del día puedes agregar o quitar tareas. No tienes un número fijo de tareas, y puedes agregar una nueva tarea en cualquier parte de la lista o eliminar una ya completada. Este es un ejemplo de una lista encadenada, ya que puedes agregar o eliminar elementos de la lista en cualquier momento y la longitud no está predeterminada.
+
+4. Lista Ordenada por Contenido
+Lista Ordenada: Un ejemplo podría ser una lista de espera para recibir una beca, en la que los estudiantes están ordenados según su promedio de calificaciones. Cada vez que un nuevo estudiante se agrega a la lista, la lista se reordena automáticamente para que siempre esté en orden de mayor a menor promedio. Este es un caso de una lista ordenada por contenido, donde los elementos se insertan y se mantienen ordenados automáticamente en función de un criterio específico (el promedio, en este caso).
+Resumen de la relación con la vida real:
+Cola secuencial: Sillas numeradas en una sala de espera.
+Cola encadenada: Fila de personas esperando el autobús.
+Pila secuencial: Pila de platos en un estante limitado.
+Pila encadenada: Pila de documentos en un escritorio sin límite.
+Lista secuencial: Calendario con días fijos y sin posibilidad de agregar más si está lleno.
+Lista encadenada: Lista de tareas diarias, donde puedes agregar o quitar tareas en cualquier momento.
+Lista ordenada por contenido: Lista de becarios ordenada por promedio de calificaciones.

@@ -1,0 +1,87 @@
+1. Cursos (todos los datos) cuya carga horaria sea superior a las 40 horas reloj. 
+σ ch ≥ 40 (curso)
+
+2. Cursos (todos los datos) cuya carga horaria se encuentre entre 40 y 45 horas reloj. 
+σ ch ≥ 40 ∧ ch ≤ 45(curso)
+
+3. Renombrar el atributo “Nom” dentro de la tabla “Curso” por el atributo “nombre_curso” y  obtener el listado de los cursos (nombre) junto a los temas que se imparten.
+CursoRenombrado = ρ nom → nombre_curso (curso)
+π nombre_curso, tema (CursoRenombrado ⨝ nombre_curso = nom temas)
+
+4. Temas que se incluyen en todos los cursos con una carga horaria superior a las 40 horas reloj. (EN TOERIA COMO APARECE UN TODO EN EL ENUNCIADO , USAMOS UNA DIOVISION ) 
+CursosMas40 = π nom (σ ch > 40 (curso))
+SoloTemas = π nom, tema (temas)
+SoloTemas ÷ CursosMas40
+VER POR QUE NO LARGA EL RESULTADO 
+ 
+5. Listado de los cursos (nombre) junto a los datos del docente que los dictan. 
+π curso.nom, pers.correo, pers.nomU((curso ⋈ curso.nom=dicta.nom dicta)⋈ dicta.correo=pers.correo pers)
+
+6. Docentes (todos los datos) que cursaron algún curso de verano. 
+π  pers.correo, pers.nomU, pers.nom (pers ⋈(pers.correo = dicta.correo) (dicta ⋈(dicta.correo = insc.correo) insc))
+OTRA FORMA DE VERLO 
+TablasUnidas = pers ⋈(pers.correo = dicta.correo) (dicta ⋈(dicta.correo = insc.correo) insc)
+π pers.correo, pers.nomU, pers.nom (TablasUnidas)
+
+7. Alumnos (todos los datos) que aprobaron el curso “Python I” (se aprueba con nota mayor o igual a 7).
+AlumnosAprobados = σ nom = 'Python I' ∧ nota >= 7 (insc)
+π pers.correo, pers.nomU, pers.nom (pers ⋈(pers.correo = AlumnosAprobados.correo) AlumnosAprobados)
+ 
+8. Alumnos (Correo) que se inscribieron en más de un curso de verano. 
+π correo(σ cant>1(γ correo; count(nom)→cant (insc)))
+
+9. Docentes (todos los datos) que dictan más de un curso cuya carga horaria sea inferior a 30 horas reloj. 
+CursosCortos = σ ch < 30 (curso)
+DocentesCortos = dicta ⋈ CursosCortos
+Conteo = γ correo; count(nom) → cant (DocentesCortos)
+π pers.correo, pers.nomU, pers.nom (pers ⋈(pers.correo = Conteo.correo) (σ cant > 1 (Conteo)))
+UNA FORMA MAS CORTA DE HACERLO 
+Conteo = γ correo; count(nom) -> cant (dicta ⋈ (σ ch < 30 (curso)))
+π pers.correo, pers.nomU, pers.nom (pers ⋈(pers.correo = Conteo.correo) (σ cant > 1 (Conteo))) 
+
+
+
+group:CursosVerano
+pers = {correo:string,nomU:string,nom:string
+'alumno1@mail.com','alu1','Juan Pérez'
+'alumno2@mail.com','alu2','María Gómez'
+'alumno3@mail.com','alu3','Carlos López'
+'alumno4@mail.com','alu4','Ana Martínez'
+'docente1@mail.com','doc1','Pedro Sánchez'
+'docente2@mail.com','doc2','Laura Rodríguez'
+'docente3@mail.com','doc3','Miguel Fernández'}
+
+curso = {nom:string,ch:number
+'Python I',45
+'Diseño Web',29
+'Base de Datos',25
+'Algoritmos',50}
+
+insc = {correo:string,nom:string,correoD:string,nota:number
+'alumno1@mail.com','Python I','docente1@mail.com',8
+'alumno1@mail.com','Diseño Web','docente2@mail.com',6
+'alumno2@mail.com','Python I','docente1@mail.com',7
+'alumno2@mail.com','Base de Datos','docente3@mail.com',9
+'alumno3@mail.com','Python I','docente1@mail.com',5
+'alumno3@mail.com','Algoritmos','docente2@mail.com',8
+'alumno4@mail.com','Base de Datos','docente3@mail.com',7
+'docente2@mail.com','Python I','docente1@mail.com',9}
+
+dicta = {correo:string,nom:string
+'docente1@mail.com','Python I'
+'docente2@mail.com','Diseño Web'
+'docente2@mail.com','Algoritmos'
+'docente3@mail.com','Base de Datos'
+'docente3@mail.com','Diseño Web'}
+
+temas = {nom:string,tema:string
+'Python I','Introducción a Python'
+'Python I','Estructuras de datos'
+'Python I','Funciones'
+'Diseño Web','HTML'
+'Diseño Web','CSS'
+'Base de Datos','SQL'
+'Base de Datos','Modelado'
+'Algoritmos','Complejidad'
+'Algoritmos','Estructuras de datos'
+'Algoritmos','Recursión'}

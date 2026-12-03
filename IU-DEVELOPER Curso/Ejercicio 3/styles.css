@@ -1,0 +1,155 @@
+.logo {
+    /*float: left; */
+    height: 50px;
+  }
+
+  li {
+    display: inline-block;
+    color: rgb(4, 6, 12);
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    padding-right: 20px;
+  }
+
+  
+.card-conteiner {
+    width: 360px;
+    padding: 16px;
+    background-color: #eee;
+    border-radius: 16px;
+  }
+  
+  .card-img {
+    width: 100%;
+    height: 200px;
+    object-fit: scale-down;
+}
+
+.card-section {
+    width: 100%;
+    max-width: 1200px;
+    height: 430px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin: auto;
+}
+
+.hero {
+    /*esto es un hero*/
+    background-image: url(./imagenes/e9699f2f-369c-4c0d-9b0e-f5636691e24d___3d13e8802da6e19448b1644f899857d7.jpg);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+    width: 100%;
+    height: 690px;
+  }
+
+  header {
+    width: 100%;
+    height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: black;
+    position: fixed;
+    padding: auto;
+    padding: 10px;
+  }
+
+  body {
+    margin: 0px;
+    font-family: 'Roboto Condensed', sans-serif;
+    position: relative;
+  }
+
+
+  .item-nav {
+    text-decoration: none;
+    color: #d5d5d5;
+    padding: 8px 5px;
+    transition: ease-in-out 0.3s;
+  }
+
+  .content {
+    padding-top: 35px;
+  }
+
+  .title {
+    color: rgb(0, 0, 0);
+    text-align: center;
+    background-color: white;
+  }
+
+  .description{
+    color: black;
+    
+}
+
+
+  table{
+  border-spacing: 0px;
+  border-collapse: collapse;
+  width: 100%;
+  height: auto;
+  background-color:
+}
+table, td, th{
+  padding: 5px;
+}
+
+.img1{
+  width: 100%;
+  height: 200px;
+  object-fit: scale-down;
+  
+}
+
+.img1:hover{
+  background-color:hsl(41, 11%, 66%); 
+  cursor: pointer;
+  border-radius: 20px;
+  color: white;
+  transition: all 1s;
+  
+}
+
+.tabla{
+height: 1000px;
+display: grid;
+place-items: center;
+background-color:snow;
+}
+
+.section3 {
+  height: 500px;
+  display: grid;
+  align-items: center;
+  background-color: grey;
+  justify-items: center;
+  padding-bottom: 70px;
+}
+
+h5 {
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 44px;
+  height: 0px;
+}
+footer {
+  height: 300px;
+  background-color: black;
+  display: grid;
+  justify-content: center;
+  color: white;
+  font-size: 70px;
+  font-weight: 800;
+  font-stretch: semi-condensed;
+}
+
+
+
