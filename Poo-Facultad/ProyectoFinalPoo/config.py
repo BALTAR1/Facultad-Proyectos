@@ -1,5 +1,3 @@
-import os
-
-SECRET_KEY = os.environ["FLASK_SECRET_KEY"]
-SQLALCHEMY_DATABASE_URI = os.environ.get("DATABASE_URL", "sqlite:///datos.db")
+SECRET_KEY = "replace-this-with-a-random-secret-before-deploying"
+SQLALCHEMY_DATABASE_URI = "sqlite:///datos.db"
 SQLALCHEMY_TRACK_MODIFICATIONS = False

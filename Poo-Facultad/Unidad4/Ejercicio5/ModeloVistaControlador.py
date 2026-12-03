@@ -1,4 +1,3 @@
-import os
 import requests
 import tkinter as tk
 from tkinter import messagebox
@@ -6,7 +5,7 @@ from tkinter import ttk
 #Ejercicio 5 - Unidad 4 - VB
 
 # Configura tu API key obtenida de themoviedb.org
-API_KEY = os.environ["TMDB_API_KEY"]
+API_KEY = 'YOUR_TMDB_API_KEY'
 
 # URL base de la API
 BASE_URL = 'https://api.themoviedb.org/3'
